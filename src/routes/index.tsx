@@ -4,6 +4,8 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Movies from './pages/Movies'
 import MovieDetails from './pages/MovieDetails'
+import NotFound from './pages/NotFound'
+import { fetchMovie } from './loaders/fetchMovie'
 
 const router = createBrowserRouter([
   {
@@ -23,11 +25,16 @@ const router = createBrowserRouter([
         children: [
           {
             path: '/movies/:movieId', // '/movies/tt1234567'
+            loader: fetchMovie,
             element: <MovieDetails />
           }
         ]
       }
     ]
+  },
+  {
+    path: '*',
+    element: <NotFound />
   }
 ])
 
