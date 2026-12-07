@@ -2,7 +2,6 @@ import { useNavigate, useSearchParams } from 'react-router'
 
 export default function SignIn() {
   const navigate = useNavigate()
-  // const params = useParams()
   const [searchParams] = useSearchParams()
 
   function signIn(event: React.SubmitEvent<HTMLFormElement>) {
@@ -13,7 +12,8 @@ export default function SignIn() {
     if (id && pw) {
       // 로그인 성공!
       localStorage.setItem('accessToken', 'abcd1234')
-      navigate('/')
+      const redirectTo = searchParams.get('redirectTo')
+      navigate(redirectTo || '/')
     }
   }
 
