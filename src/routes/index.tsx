@@ -3,6 +3,7 @@ import DefaultLayout from './layouts/Default'
 import Home from './pages/Home'
 import About from './pages/About'
 import Movies from './pages/Movies'
+import MovieDetails from './pages/MovieDetails'
 
 const router = createBrowserRouter([
   {
@@ -18,7 +19,13 @@ const router = createBrowserRouter([
       },
       {
         path: '/movies',
-        element: <Movies />
+        element: <Movies />,
+        children: [
+          {
+            path: '/movies/:movieId', // '/movies/tt1234567'
+            element: <MovieDetails />
+          }
+        ]
       }
     ]
   }

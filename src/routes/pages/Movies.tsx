@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link, Outlet } from 'react-router'
 
 export type MoviesResponse = MoviesResponseSuccess | MoviesResponseFailure
 export interface MoviesResponseSuccess {
@@ -43,10 +44,13 @@ export default function Movies() {
       <ul>
         {movies.map(movie => (
           <li key={movie.imdbID}>
-            {movie.Title}({movie.Year})
+            <Link to={`/movies/${movie.imdbID}`}>
+              {movie.Title}({movie.Year})
+            </Link>
           </li>
         ))}
       </ul>
+      <Outlet />
     </>
   )
 }
