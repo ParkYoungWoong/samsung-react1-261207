@@ -5,7 +5,9 @@ import About from './pages/About'
 import Movies from './pages/Movies'
 import MovieDetails from './pages/MovieDetails'
 import NotFound from './pages/NotFound'
+import SignIn from './pages/SignIn'
 import { fetchMovie } from './loaders/fetchMovie'
+import { checkAuth } from './middleware/checkAuth'
 
 const router = createBrowserRouter([
   {
@@ -21,6 +23,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/movies',
+        middleware: [checkAuth],
         element: <Movies />,
         children: [
           {
@@ -29,6 +32,10 @@ const router = createBrowserRouter([
             element: <MovieDetails />
           }
         ]
+      },
+      {
+        path: '/signin',
+        element: <SignIn />
       }
     ]
   },
