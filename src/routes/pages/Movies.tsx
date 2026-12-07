@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, Outlet } from 'react-router'
+import { Link, Outlet, useNavigation } from 'react-router'
 
 export type MoviesResponse = MoviesResponseSuccess | MoviesResponseFailure
 export interface MoviesResponseSuccess {
@@ -20,6 +20,7 @@ export interface Movie {
 }
 
 export default function Movies() {
+  const navigation = useNavigation()
   const [searchText, setSearchText] = useState('')
   const [movies, setMovies] = useState<Movie[]>([])
 
@@ -50,6 +51,9 @@ export default function Movies() {
           </li>
         ))}
       </ul>
+      {navigation.state === 'loading' && (
+        <div>로더 함수가 처리되고 있습니다...</div>
+      )}
       <Outlet />
     </>
   )
