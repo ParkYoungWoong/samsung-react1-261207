@@ -1,11 +1,14 @@
 import { Link, Outlet, useNavigation } from 'react-router'
 import { useMovieStore } from '@/stores/movie'
+// import { useMovie } from '@/hooks/movie'
 
 export default function Movies() {
   const navigation = useNavigation()
-  const searchText = useMovieStore(state => state.searchText)
-  const movies = useMovieStore(state => state.movies)
-  const fetchMovies = useMovieStore(state => state.fetchMovies)
+  const searchText = useMovieStore(s => s.searchText)
+  const movies = useMovieStore(s => s.movies)
+  const setSearchText = useMovieStore(s => s.setSearchText)
+  const fetchMovies = useMovieStore(s => s.fetchMovies)
+  // const { searchText, movies, setSearchText, fetchMovies } = useMovie()
 
   return (
     <>

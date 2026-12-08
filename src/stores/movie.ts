@@ -27,6 +27,9 @@ export const useMovieStore = create(
     },
     (set, get) => {
       return {
+        setSearchText(searchText: string) {
+          set({ searchText })
+        },
         async fetchMovies(event: React.SubmitEvent<HTMLFormElement>) {
           event.preventDefault()
           const { searchText } = get()
