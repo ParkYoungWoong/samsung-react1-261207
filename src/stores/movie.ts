@@ -1,23 +1,6 @@
 import { create } from 'zustand'
 import { combine } from 'zustand/middleware'
-
-export type MoviesResponse = MoviesResponseSuccess | MoviesResponseFailure
-export interface MoviesResponseSuccess {
-  Search: Movie[]
-  totalResults: string
-  Response: 'True'
-}
-export interface MoviesResponseFailure {
-  Error: string
-  Response: 'False'
-}
-export interface Movie {
-  Title: string
-  Year: string
-  imdbID: string
-  Type: string
-  Poster: string
-}
+import type { MoviesResponse } from '@/types/movie'
 
 export const useMovieStore = create(
   combine(
