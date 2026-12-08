@@ -12,13 +12,13 @@ export default function Home() {
     queryFn: async () => {
       await new Promise(resolve => setTimeout(resolve, 2000))
       return 123
-      // const res = await fetch('https://api.heropy.dev/v0/delay?t=5000')
+      // const res = await fetch('https://api.heropy.dev/v0/delay?t=0')
       // return res.json()
     },
-    staleTime: 1000 * 20,
-    enabled: false,
-    initialData: 999,
-    notifyOnChangeProps: ['data']
+    staleTime: 1000 * 10,
+    select: data => {
+      return data * 2
+    }
   })
   return (
     <>
