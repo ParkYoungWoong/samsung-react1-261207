@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useMovieStore, useMovies } from '@/hooks/movie'
 import { useState } from 'react'
+import Loader from '@/components/Loader'
 
 export default function Movies() {
   // const navigation = useNavigation()
@@ -8,7 +9,7 @@ export default function Movies() {
   const setSearchText = useMovieStore(s => s.setSearchText)
   const [inputText, setInputText] = useState(searchText)
 
-  const { data: movies = [] } = useMovies()
+  const { data: movies = [], isFetching } = useMovies()
 
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -37,6 +38,12 @@ export default function Movies() {
         <div>로더 함수가 처리되고 있습니다...</div>
       )}
       <Outlet /> */}
+      {isFetching && (
+        <Loader
+          className="fixed"
+          size={100}
+        />
+      )}
     </>
   )
 }
