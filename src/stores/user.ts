@@ -25,7 +25,6 @@ export const useUserStore = create(
             state.user.contact.address.email[0] = email
           })
           // const { user } = get()
-          // user.contact.address.email[0] = email
           // set({
           //   user: {
           //     ...user,
