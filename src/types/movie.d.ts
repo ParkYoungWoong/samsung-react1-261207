@@ -33,7 +33,7 @@ export interface Rating {
 export type MoviesResponse = MoviesResponseSuccess | MoviesResponseFailure
 export interface MoviesResponseSuccess {
   Search: Movie[]
-  totalResults: string
+  totalResults: `${number}`
   Response: 'True'
 }
 export interface MoviesResponseFailure {
