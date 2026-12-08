@@ -5,7 +5,8 @@ import DefaultLayout from './layouts/Default'
 import Home from './pages/Home'
 // import About from './pages/About'
 import Movies from './pages/Movies'
-import MovieDetails from './pages/MovieDetails'
+// import MovieDetails from './pages/MovieDetails'
+import MovieDetailsWithoutModal from './pages/MovieDetailsWithoutModal'
 // import NotFound from './pages/NotFound'
 // import SignIn from './pages/SignIn'
 import { fetchMovie } from './loaders/fetchMovie'
@@ -40,17 +41,27 @@ const router = createBrowserRouter([
           // </ErrorBoundary>
         )
       },
+      // {
+      //   path: '/movies',
+      //   middleware: [checkAuth],
+      //   element: <Movies />,
+      //   children: [
+      //     {
+      //       path: '/movies/:movieId', // '/movies/tt1234567'
+      //       loader: fetchMovie,
+      //       element: <MovieDetails />
+      //     }
+      //   ]
+      // },
       {
         path: '/movies',
         middleware: [checkAuth],
-        element: <Movies />,
-        children: [
-          {
-            path: '/movies/:movieId', // '/movies/tt1234567'
-            loader: fetchMovie,
-            element: <MovieDetails />
-          }
-        ]
+        element: <Movies />
+      },
+      {
+        path: '/movies/:movieId', // '/movies/tt1234567'
+        loader: fetchMovie,
+        element: <MovieDetailsWithoutModal />
       },
       {
         path: '/signin',

@@ -1,37 +1,11 @@
-import { useState } from 'react'
 import { Link, Outlet, useNavigation } from 'react-router'
-
-export type MoviesResponse = MoviesResponseSuccess | MoviesResponseFailure
-export interface MoviesResponseSuccess {
-  Search: Movie[]
-  totalResults: string
-  Response: 'True'
-}
-export interface MoviesResponseFailure {
-  Error: string
-  Response: 'False'
-}
-export interface Movie {
-  Title: string
-  Year: string
-  imdbID: string
-  Type: string
-  Poster: string
-}
+import { useMovieStore } from '@/stores/movie'
 
 export default function Movies() {
   const navigation = useNavigation()
-  const [searchText, setSearchText] = useState('')
-  const [movies, setMovies] = useState<Movie[]>([])
-
-  async function fetchMovies(event: React.SubmitEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const res = await fetch(
-      `https://omdbapi.com/?apikey=9d38c929&s=${searchText}`
-    )
-    const data: MoviesResponse = await res.json()
-    setMovies(data.Response === 'True' ? data.Search : [])
-  }
+  const searchText = useMovieStore(state => state.searchText)
+  const movies = useMovieStore(state => state.movies)
+  const fetchMovies = useMovieStore(state => state.fetchMovies)
 
   return (
     <>
