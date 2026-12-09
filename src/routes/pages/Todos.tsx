@@ -51,10 +51,7 @@ export default function Todos() {
     onError: (_error, _data, prevTodos) => {
       if (prevTodos) {
         queryClient.setQueryData<Todo[]>(['todos'], prevTodos)
-        alert(
-          '항목을 추가하고 나서 문제가 발생했고, 그래서 항목을 제거했습니다. 죄송합니다. 잠시 후에 다시 시도하세요.'
-        )
-        return
+        // return alert('항목을 추가하고 나서 문제가 발생했고, 그래서 항목을 제거했습니다. 죄송합니다. 잠시 후에 다시 시도하세요.')
       }
       alert('문제가 발생했습니다. 잠시 후에 다시 시도하세요.')
     },
