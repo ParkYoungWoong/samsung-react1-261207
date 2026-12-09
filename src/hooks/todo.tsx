@@ -58,3 +58,14 @@ export function useCreateTodo() {
     onSettled: () => {}
   })
 }
+
+export function useUpdateTodo() {
+  return useMutation({
+    mutationFn: async (todo: Todo) => {
+      await todoApi.put(`/${todo.id}`, {
+        title: todo.title,
+        done: todo.done
+      })
+    }
+  })
+}

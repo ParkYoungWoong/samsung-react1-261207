@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useReadTodos, useCreateTodo } from '@/hooks/todo'
+import TodoItem from '@/components/todos/TodoItem'
 
 export default function Todos() {
   const [title, setTitle] = useState('')
@@ -23,7 +24,10 @@ export default function Todos() {
       {isLoading && <div>할 일 목록을 가져오는 중...</div>}
       <ul>
         {todos?.map(todo => (
-          <li key={todo.id}>{todo.title}</li>
+          <TodoItem
+            key={todo.id}
+            todo={todo}
+          />
         ))}
       </ul>
     </>
