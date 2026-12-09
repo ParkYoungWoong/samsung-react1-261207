@@ -58,7 +58,7 @@ export function useInfiniteMovies() {
   const searchText = useMovieStore(s => s.searchText)
   const fetchInfiniteMovies = useMovieStore(s => s.fetchInfiniteMovies)
 
-  return useInfiniteQuery<MoviesResponse>({
+  return useInfiniteQuery<MoviesResponse, Error, Movie[]>({
     queryKey: ['movies', searchText],
     queryFn: async ({ pageParam }) => {
       // await new Promise(resolve => setTimeout(resolve, 2000))
@@ -68,15 +68,21 @@ export function useInfiniteMovies() {
     enabled: Boolean(searchText),
     placeholderData: prev => prev,
     initialPageParam: 1,
-    getNextPageParam: (lastPage, pages) => {
+    getNextPageParam: (_lastPage, pages) => {
+      // const total = lastPage.Response === 'True' ? Number(lastPage.totalResults) : 0
       const total =
-        lastPage.Response === 'True' ? Number(lastPage.totalResults) : 0
+        pages[0].Response === 'True' ? Number(pages[0].totalResults) : 0
       const maxPageParam = Math.ceil(total / 10)
       const currentPageParam = pages.length
       if (currentPageParam < maxPageParam) {
         return currentPageParam + 1
       }
-      return null
+      return null // or undefined
+    },
+    select: data => {
+      return data.pages.flatMap(page => {
+        return page.Response === 'True' ? page.Search : []
+      })
     }
   })
 }
