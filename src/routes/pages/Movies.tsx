@@ -77,19 +77,24 @@ export default function Movies() {
           </li>
         ))}
       </ul>
-      {isFetching && (
+      {/* {isFetching && (
         <Loader
           className="fixed"
           size={100}
         />
+      )} */}
+      {isFetching && (
+        <div className="h-10 relative">
+          <Loader />
+        </div>
       )}
-      <button
+      <div
         ref={ref}
         // style={{ display: hasNextPage || !isFetching ? 'block' : 'none' }}
-        style={{ display: isFetching || !hasNextPage ? 'none' : 'block' }}
-        onClick={() => fetchNextPage()}>
-        더보기
-      </button>
+        style={{
+          display: isFetching || !hasNextPage ? 'none' : 'block',
+          height: '20px'
+        }}></div>
     </>
   )
 }

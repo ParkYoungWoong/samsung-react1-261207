@@ -26,6 +26,7 @@ export const useMovieStore = create(
           return movies
         },
         async fetchInfiniteMovies(page: unknown) {
+          await new Promise(resolve => setTimeout(resolve, 2000))
           const { searchText } = get()
           const res = await fetch(
             `https://omdbapi.com/?apikey=9d38c929&s=${searchText}&page=${page}`
