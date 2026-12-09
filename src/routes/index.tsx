@@ -9,6 +9,7 @@ import Movies from './pages/Movies'
 import MovieDetailsWithoutModal from './pages/MovieDetailsWithoutModal'
 // import NotFound from './pages/NotFound'
 // import SignIn from './pages/SignIn'
+import Todos from './pages/Todos'
 import { fetchMovie } from './loaders/fetchMovie'
 import { checkAuth } from './middleware/checkAuth'
 
@@ -21,6 +22,7 @@ const SignIn = dynamic(() => import('./pages/SignIn'), {
   error: () => <div>로그인 중 에러가 발생했어요!</div>,
   loading: <div>로그인 전용 로딩...</div>
 })
+// const Todos = dynamic(() => import('./pages/Todos'))
 
 const router = createBrowserRouter([
   {
@@ -66,6 +68,10 @@ const router = createBrowserRouter([
       {
         path: '/signin',
         element: <SignIn />
+      },
+      {
+        path: '/todos',
+        element: <Todos />
       }
     ]
   },

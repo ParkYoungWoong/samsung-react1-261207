@@ -7,6 +7,7 @@ export default function Header() {
         <Link to="/">Home</Link>
         <Link to="/about">About</Link>
         <Link to="/movies">Movies</Link>
+        <Link to="/todos">Todos</Link>
         <Link to="/signin">Sign In</Link>
       </nav>
     </header>
