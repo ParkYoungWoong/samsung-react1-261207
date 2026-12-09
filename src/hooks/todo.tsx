@@ -60,12 +60,70 @@ export function useCreateTodo() {
 }
 
 export function useUpdateTodo() {
+  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (todo: Todo) => {
+      // await new Promise(resolve => setTimeout(resolve, 3000))
       await todoApi.put(`/${todo.id}`, {
         title: todo.title,
         done: todo.done
       })
+    },
+    onMutate: todo => {
+      const prevTodos = queryClient.getQueryData<Todo[]>(['todos'])
+      if (prevTodos) {
+        queryClient.setQueryData<Todo[]>(
+          ['todos'],
+          prevTodos.map(t => (t.id === todo.id ? todo : t))
+        )
+      }
+      return prevTodos
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['todos']
+      })
+    },
+    onError: (error, _todo, prevTodos) => {
+      if (prevTodos) {
+        queryClient.setQueryData<Todo[]>(['todos'], prevTodos)
+      }
+      alert(error.message || '문제가 발생했습니다. 잠시 후에 시도하세요.')
+    },
+    onSettled: () => {}
+  })
+}
+
+export function useDeleteTodo() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (todo: Todo) => {
+      await new Promise(resolve => setTimeout(resolve, 3000))
+      await todoApi.delete(`/${todo.id}`)
+      // return 123
+    },
+    onMutate: todo => {
+      const prevTodos = queryClient.getQueryData<Todo[]>(['todos'])
+      if (prevTodos) {
+        queryClient.setQueryData<Todo[]>(
+          ['todos'],
+          prevTodos.filter(t => t.id !== todo.id)
+        )
+      }
+      return prevTodos
+    },
+    // onSuccess: (_data, _todo, _prevTodos) => {
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['todos']
+      })
+    },
+    onError: (error, _todo, prevTodos) => {
+      if (prevTodos) {
+        queryClient.setQueryData<Todo[]>(['todos'], prevTodos)
+      }
+      alert(error.message || '문제가 발생했습니다. 잠시 후에 시도하세요.')
     }
+    // onSettled: (_data, _error, _todo, _prevTodos) => {}
   })
 }
