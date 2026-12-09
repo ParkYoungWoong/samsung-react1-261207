@@ -13,6 +13,7 @@
     "@tanstack/react-query": "^5.108.6",
     "axios": "^1.22.0",
     "immer": "^11.2.14",
+    "nanoid": "^6.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-error-boundary": "^6.1.6",
